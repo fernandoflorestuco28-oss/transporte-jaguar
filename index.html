@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doña Peta Picarones</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #D35400;
+            --secondary-color: #F39C12;
+            --accent-color: #E67E22;
+            --light-color: #FEF5E7;
+            --dark-color: #2C3E50;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--primary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1570196917326-b3b9d0e9b0e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 12px 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .price-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .price-card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .location-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0;
+        }
+        
+        .contact-btn {
+            background-color: var(--secondary-color);
+            border: none;
+            padding: 12px 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .picaron-logo {
+            max-width: 150px;
+            height: auto;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Doña Peta Picarones</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#productos">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#precios">Precios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ubicacion">Ubicación</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="logo-container">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijk1IiBmaWxsPSIjRjM5QzEyIiBzdHJva2U9IiNEMzU0MDAiIHN0cm9rZS13aWR0aD0iNSIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODAiIGZpbGw9IiNGMzlDMTIiIHN0cm9rZT0iI0U2N0UyMiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTYwLDgwIEE0MCw0MCAwIDEsMCAxNDAsODAgQTQwLDQwIDAgMSwwIDYwLDgwIiBmaWxsPSIjRjM5QzEyIiBzdHJva2U9IiNEMzU0MDAiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNzAiIHI9IjEwIiBmaWxsPSIjRkZGIi8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iNzAiIHI9IjEwIiBmaWxsPSIjRkZGIi8+PHBhdGggZD0iTTgwLDEyMCBRMTAwLDE0MCAxMjAsMTIwIiBzdHJva2U9IiNEMzU0MDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRDM1NDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkRvw65hIFBldGE8L3RleHQ+PC9zdmc+" alt="Logo Doña Peta Picarones" class="picaron-logo">
+            </div>
+            <h1 class="hero-title">Doña Peta Picarones</h1>
+            <p class="lead mb-4">Los auténticos picarones de Tarata, Tacna. Tradición y sabor en cada bocado.</p>
+            <a href="#productos" class="btn btn-primary btn-lg">Ver Productos</a>
+        </div>
+    </section>
+
+    <!-- Productos Section -->
+    <section id="productos" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card price-card h-100">
+                        <div class="card-body text-center p-4">
+                            <h4 class="card-title">Picarones Clásicos</h4>
+                            <p class="card-text">Nuestros tradicionales picarones, dorados y esponjosos, bañados en miel de chancaca.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card price-card h-100">
+                        <div class="card-body text-center p-4">
+                            <h4 class="card-title">Picarones Especiales</h4>
+                            <p class="card-text">Picarones con un toque especial de canela y anís, para los paladares más exigentes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Precios Section -->
+    <section id="precios" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Nuestros Precios</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-4">
+                    <div class="card price-card">
+                        <div class="price-card-header">
+                            <h3>Porción Pequeña</h3>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <div class="price-amount text-primary">S/ 5.00</div>
+                            <p class="card-text mt-3">Ideal para disfrutar un momento dulce</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card price-card">
+                        <div class="price-card-header">
+                            <h3>Porción Grande</h3>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <div class="price-amount text-primary">S/ 10.00</div>
+                            <p class="card-text mt-3">Perfecta para compartir en familia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación Section -->
+    <section id="ubicacion" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Nuestra Ubicación</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="location-info h-100">
+                        <h4>Encuéntranos en:</h4>
+                        <p class="fs-5"><strong>Plaza Principal de Tarata</strong></p>
+                        <p>Tarata, Tacna - Perú</p>
+                        <p>Estamos ubicados en el corazón de la plaza, no puedes perdernos.</p>
+                        <div class="mt-4">
+                            <h5>Horarios de Atención:</h5>
+                            <p>Lunes a Domingo: 8:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <!-- Mapa de ubicación -->
+                    <div class="location-info h-100">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120689.539206682!2d-70.2555025!3d-17.4785695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDI4JzQyLjkiUyA3MMKwMTUnMTkuOCJX!5e0!3m2!1ses!2spe!4v1649876543210!5m2!1ses!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="contact-info">
+        <div class="container">
+            <h2 class="section-title text-white">Contáctanos</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h4 class="mb-4">¿Tienes alguna pregunta o quieres hacer un pedido?</h4>
+                    <p class="fs-5 mb-4">Llámanos o escríbenos por WhatsApp</p>
+                    <div class="d-flex justify-content-center align-items-center flex-column flex-md-row">
+                        <a href="tel:900460380" class="btn contact-btn me-0 me-md-3 mb-3 mb-md-0">
+                            <i class="bi bi-telephone-fill me-2"></i>Llamar: 900 460 380
+                        </a>
+                        <a href="https://wa.me/51900460380" class="btn contact-btn" target="_blank">
+                            <i class="bi bi-whatsapp me-2"></i>Escribir por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Doña Peta Picarones. Todos los derechos reservados.</p>
+            <p>Tarata, Tacna - Perú</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/51900460380" class="whatsapp-btn" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
