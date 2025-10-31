@@ -3,310 +3,842 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doña Peta Picarones</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <title>TRANSPORTE JAGUAR - Viajes entre Tarata y Tacna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* Variables y reset */
         :root {
-            --primary-color: #D35400;
-            --secondary-color: #F39C12;
-            --accent-color: #E67E22;
-            --light-color: #FEF5E7;
-            --dark-color: #2C3E50;
+            --primary: #e67e22;
+            --primary-dark: #d35400;
+            --secondary: #2c3e50;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --success: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--light-color);
-            color: var(--dark-color);
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
         }
         
-        .navbar-brand {
-            font-family: 'Playfair Display', serif;
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
             font-weight: 600;
-            color: var(--primary-color) !important;
+            transition: color 0.3s;
         }
         
-        .hero-section {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1570196917326-b3b9d0e9b0e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .btn-reservar {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-reservar:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
             background-size: cover;
             background-position: center;
             color: white;
-            padding: 120px 0;
             text-align: center;
+            padding: 100px 0;
         }
         
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
+        .hero h2 {
+            font-size: 2.5rem;
             margin-bottom: 20px;
         }
         
-        .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            padding: 12px 30px;
-            font-weight: 500;
-            transition: all 0.3s;
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
         }
         
-        .btn-primary:hover {
-            background-color: var(--accent-color);
-            border-color: var(--accent-color);
-            transform: translateY(-2px);
+        .btn-comprar {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-comprar:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Formulario de compra */
+        .form-section {
+            background-color: white;
+            padding: 60px 0;
         }
         
         .section-title {
-            font-family: 'Playfair Display', serif;
-            color: var(--primary-color);
+            text-align: center;
             margin-bottom: 40px;
-            position: relative;
+            color: var(--secondary);
         }
         
-        .section-title:after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background-color: var(--secondary-color);
-        }
-        
-        .price-card {
-            border: none;
+        .form-container {
+            background-color: var(--light);
+            padding: 30px;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-            margin-bottom: 30px;
         }
         
-        .price-card:hover {
-            transform: translateY(-5px);
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
         }
         
-        .price-card-header {
-            background-color: var(--primary-color);
-            color: white;
-            border-radius: 10px 10px 0 0 !important;
-            padding: 20px;
-            text-align: center;
+        .form-group {
+            flex: 1;
+            min-width: 200px;
         }
         
-        .price-amount {
-            font-size: 2rem;
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
             font-weight: 600;
         }
         
-        .location-info {
-            background-color: white;
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .bus-layout {
+            margin-top: 30px;
+        }
+        
+        .bus-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .bus {
+            background-color: #f0f0f0;
             border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
         }
         
-        .contact-info {
-            background-color: var(--dark-color);
+        .driver-seat {
+            background-color: #7f8c8d;
             color: white;
-            padding: 50px 0;
-        }
-        
-        .contact-btn {
-            background-color: var(--secondary-color);
-            border: none;
-            padding: 12px 25px;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        
-        .contact-btn:hover {
-            background-color: var(--accent-color);
-            transform: translateY(-2px);
-        }
-        
-        .logo-container {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        
-        .picaron-logo {
-            max-width: 150px;
-            height: auto;
-        }
-        
-        .footer {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-        }
-        
-        .whatsapp-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-            background-color: #25D366;
-            color: white;
-            border-radius: 50%;
             width: 60px;
             height: 60px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: all 0.3s;
+            margin: 0 auto 20px;
+            border-radius: 5px;
         }
         
-        .whatsapp-btn:hover {
-            transform: scale(1.1);
+        .seats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .seat {
+            background-color: var(--success);
             color: white;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .seat:hover {
+            background-color: #219653;
+        }
+        
+        .seat.occupied {
+            background-color: #e74c3c;
+            cursor: not-allowed;
+        }
+        
+        .seat.selected {
+            background-color: var(--primary);
+        }
+        
+        .bus-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        .available-color {
+            background-color: var(--success);
+        }
+        
+        .occupied-color {
+            background-color: #e74c3c;
+        }
+        
+        .selected-color {
+            background-color: var(--primary);
+        }
+        
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Testimonios */
+        .testimonials {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .testimonial-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .stars {
+            color: #f1c40f;
+        }
+        
+        /* Servicios */
+        .services {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Mapa */
+        .map-section {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+        
+        .map-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .map {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .terminals-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .terminal-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .terminal-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Contacto */
+        .contact {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+    <!-- Header -->
+    <header>
         <div class="container">
-            <a class="navbar-brand" href="#">Doña Peta Picarones</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#inicio">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#productos">Productos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#precios">Precios</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#ubicacion">Ubicación</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contacto">Contacto</a>
-                    </li>
-                </ul>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-bus"></i>
+                    <h1>TRANSPORTE JAGUAR</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#rutas">Rutas</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+                <button class="btn-reservar">Reservar Ahora</button>
             </div>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero Section -->
-    <section id="inicio" class="hero-section">
+    <section class="hero" id="inicio">
         <div class="container">
-            <div class="logo-container">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijk1IiBmaWxsPSIjRjM5QzEyIiBzdHJva2U9IiNEMzU0MDAiIHN0cm9rZS13aWR0aD0iNSIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODAiIGZpbGw9IiNGMzlDMTIiIHN0cm9rZT0iI0U2N0UyMiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTYwLDgwIEE0MCw0MCAwIDEsMCAxNDAsODAgQTQwLDQwIDAgMSwwIDYwLDgwIiBmaWxsPSIjRjM5QzEyIiBzdHJva2U9IiNEMzU0MDAiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNzAiIHI9IjEwIiBmaWxsPSIjRkZGIi8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iNzAiIHI9IjEwIiBmaWxsPSIjRkZGIi8+PHBhdGggZD0iTTgwLDEyMCBRMTAwLDE0MCAxMjAsMTIwIiBzdHJva2U9IiNEMzU0MDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRDM1NDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkRvw65hIFBldGE8L3RleHQ+PC9zdmc+" alt="Logo Doña Peta Picarones" class="picaron-logo">
-            </div>
-            <h1 class="hero-title">Doña Peta Picarones</h1>
-            <p class="lead mb-4">Los auténticos picarones de Tarata, Tacna. Tradición y sabor en cada bocado.</p>
-            <a href="#productos" class="btn btn-primary btn-lg">Ver Productos</a>
+            <h2>Tu viaje seguro y rápido entre Tarata y Tacna</h2>
+            <p>Disfruta del mejor servicio de transporte interprovincial con comodidad, seguridad y puntualidad.</p>
+            <button class="btn-comprar">Comprar Pasajes</button>
         </div>
     </section>
 
-    <!-- Productos Section -->
-    <section id="productos" class="py-5">
+    <!-- Formulario de compra -->
+    <section class="form-section" id="reservas">
         <div class="container">
-            <h2 class="section-title">Nuestros Productos</h2>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="card price-card h-100">
-                        <div class="card-body text-center p-4">
-                            <h4 class="card-title">Picarones Clásicos</h4>
-                            <p class="card-text">Nuestros tradicionales picarones, dorados y esponjosos, bañados en miel de chancaca.</p>
+            <h2 class="section-title">Reserva tu viaje</h2>
+            <div class="form-container">
+                <form id="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="origen">Origen</label>
+                            <select class="form-control" id="origen" required>
+                                <option value="">Seleccione origen</option>
+                                <option value="tarata">Tarata</option>
+                                <option value="tacna">Tacna</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="destino">Destino</label>
+                            <select class="form-control" id="destino" required>
+                                <option value="">Seleccione destino</option>
+                                <option value="tacna">Tacna</option>
+                                <option value="tarata">Tarata</option>
+                            </select>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card price-card h-100">
-                        <div class="card-body text-center p-4">
-                            <h4 class="card-title">Picarones Especiales</h4>
-                            <p class="card-text">Picarones con un toque especial de canela y anís, para los paladares más exigentes.</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha de viaje</label>
+                            <input type="date" class="form-control" id="fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pasajeros">Número de pasajeros</label>
+                            <select class="form-control" id="pasajeros" required>
+                                <option value="1">1 pasajero</option>
+                                <option value="2">2 pasajeros</option>
+                                <option value="3">3 pasajeros</option>
+                                <option value="4">4 pasajeros</option>
+                                <option value="5">5 pasajeros</option>
+                            </select>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Precios Section -->
-    <section id="precios" class="py-5 bg-light">
-        <div class="container">
-            <h2 class="section-title">Nuestros Precios</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-4">
-                    <div class="card price-card">
-                        <div class="price-card-header">
-                            <h3>Porción Pequeña</h3>
+                    
+                    <div class="bus-layout">
+                        <h3 class="bus-title">Selecciona tu asiento</h3>
+                        <div class="bus">
+                            <div class="driver-seat">Conductor</div>
+                            <div class="seats-grid">
+                                <!-- Asientos generados con JavaScript -->
+                            </div>
                         </div>
-                        <div class="card-body text-center p-4">
-                            <div class="price-amount text-primary">S/ 5.00</div>
-                            <p class="card-text mt-3">Ideal para disfrutar un momento dulce</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card price-card">
-                        <div class="price-card-header">
-                            <h3>Porción Grande</h3>
-                        </div>
-                        <div class="card-body text-center p-4">
-                            <div class="price-amount text-primary">S/ 10.00</div>
-                            <p class="card-text mt-3">Perfecta para compartir en familia</p>
+                        <div class="bus-legend">
+                            <div class="legend-item">
+                                <div class="legend-color available-color"></div>
+                                <span>Disponible</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color occupied-color"></div>
+                                <span>Ocupado</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color selected-color"></div>
+                                <span>Seleccionado</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Ubicación Section -->
-    <section id="ubicacion" class="py-5">
-        <div class="container">
-            <h2 class="section-title">Nuestra Ubicación</h2>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="location-info h-100">
-                        <h4>Encuéntranos en:</h4>
-                        <p class="fs-5"><strong>Plaza Principal de Tarata</strong></p>
-                        <p>Tarata, Tacna - Perú</p>
-                        <p>Estamos ubicados en el corazón de la plaza, no puedes perdernos.</p>
-                        <div class="mt-4">
-                            <h5>Horarios de Atención:</h5>
-                            <p>Lunes a Domingo: 8:00 AM - 8:00 PM</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <!-- Mapa de ubicación -->
-                    <div class="location-info h-100">
-                        <div class="ratio ratio-16x9">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120689.539206682!2d-70.2555025!3d-17.4785695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDI4JzQyLjkiUyA3MMKwMTUnMTkuOCJX!5e0!3m2!1ses!2spe!4v1649876543210!5m2!1ses!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                    </div>
-                </div>
+                    
+                    <button type="submit" class="btn-submit">Continuar con la reserva</button>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- Contacto Section -->
-    <section id="contacto" class="contact-info">
+    <!-- Testimonios -->
+    <section class="testimonials" id="testimonios">
         <div class="container">
-            <h2 class="section-title text-white">Contáctanos</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-8 text-center">
-                    <h4 class="mb-4">¿Tienes alguna pregunta o quieres hacer un pedido?</h4>
-                    <p class="fs-5 mb-4">Llámanos o escríbenos por WhatsApp</p>
-                    <div class="d-flex justify-content-center align-items-center flex-column flex-md-row">
-                        <a href="tel:900460380" class="btn contact-btn me-0 me-md-3 mb-3 mb-md-0">
-                            <i class="bi bi-telephone-fill me-2"></i>Llamar: 900 460 380
+            <h2 class="section-title">Lo que dicen nuestros pasajeros</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>María López</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Excelente servicio, muy puntuales y cómodos los asientos. Siempre viajo con TRANSPORTE JAGUAR cuando voy de Tarata a Tacna."</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Carlos Rodríguez</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"El Wi-Fi funciona muy bien durante el viaje, y el aire acondicionado es perfecto para el clima de la región. Muy recomendable."</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Ana Mendoza</h4>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Los conductores son muy profesionales y el servicio es seguro. Me encanta que tienen salidas frecuentes durante todo el día."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <h3>Viajes Diarios</h3>
+                    <p>Salidas frecuentes entre Tarata y Tacna todos los días de la semana.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Asientos Reclinables</h3>
+                    <p>Comodidad máxima con asientos ergonómicos y reclinables para tu viaje.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Wi-Fi y Aire Acondicionado</h3>
+                    <p>Disfruta de conexión a internet y clima controlado durante todo el trayecto.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Puntualidad y Seguridad</h3>
+                    <p>Comprometidos con tu seguridad y la puntualidad en todos nuestros servicios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa -->
+    <section class="map-section" id="rutas">
+        <div class="container">
+            <h2 class="section-title">Nuestras Terminales</h2>
+            <div class="map-container">
+                <div class="map">
+                    <!-- Aquí iría un mapa interactivo, por ahora es un placeholder -->
+                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background-color:#7f8c8d;color:white;">
+                        <p>Mapa interactivo de la ruta Tarata - Tacna</p>
+                    </div>
+                </div>
+                <div class="terminals-info">
+                    <div class="terminal-card">
+                        <h3>Terminal Tarata</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Principal S/N, Tarata</p>
+                        <p><i class="fas fa-clock"></i> Horario: 5:00 AM - 10:00 PM</p>
+                        <p><i class="fas fa-phone"></i> Teléfono: (052) 123456</p>
+                    </div>
+                    <div class="terminal-card">
+                        <h3>Terminal Tacna</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Circunvalación 456, Tacna</p>
+                        <p><i class="fas fa-clock"></i> Horario: 5:00 AM - 11:00 PM</p>
+                        <p><i class="fas fa-phone"></i> Teléfono: (052) 654321</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>+51 987 654 321</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Correo Electrónico</h3>
+                            <p>info@transporte-jaguar.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Horario de Atención</h3>
+                            <p>Lunes a Domingo: 5:00 AM - 11:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://wa.me/51900460380" class="btn contact-btn" target="_blank">
-                            <i class="bi bi-whatsapp me-2"></i>Escribir por WhatsApp
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
                         </a>
                     </div>
                 </div>
@@ -315,21 +847,96 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer>
         <div class="container">
-            <p>&copy; 2023 Doña Peta Picarones. Todos los derechos reservados.</p>
-            <p>Tarata, Tacna - Perú</p>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TRANSPORTE JAGUAR</h3>
+                    <p>Tu mejor opción para viajar entre Tarata y Tacna con seguridad, comodidad y puntualidad.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#rutas">Rutas</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Información</h3>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Horarios</h3>
+                    <ul>
+                        <li>Lunes a Domingo: 5:00 AM - 11:00 PM</li>
+                        <li>Salidas cada 30 minutos</li>
+                        <li>Atención al cliente: 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TRANSPORTE JAGUAR. Todos los derechos reservados.</p>
+            </div>
         </div>
     </footer>
 
-    <!-- WhatsApp Button -->
-    <a href="https://wa.me/51900460380" class="whatsapp-btn" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
-            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-        </svg>
-    </a>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Generar asientos del bus
+        document.addEventListener('DOMContentLoaded', function() {
+            const seatsGrid = document.querySelector('.seats-grid');
+            const totalSeats = 16;
+            
+            // Crear asientos
+            for (let i = 1; i <= totalSeats; i++) {
+                const seat = document.createElement('div');
+                seat.className = 'seat';
+                seat.textContent = i;
+                
+                // Algunos asientos ocupados aleatoriamente para demostración
+                if (Math.random() > 0.7) {
+                    seat.classList.add('occupied');
+                }
+                
+                seat.addEventListener('click', function() {
+                    if (!this.classList.contains('occupied')) {
+                        this.classList.toggle('selected');
+                    }
+                });
+                
+                seatsGrid.appendChild(seat);
+            }
+            
+            // Manejar el formulario de reserva
+            document.getElementById('booking-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const selectedSeats = document.querySelectorAll('.seat.selected');
+                
+                if (selectedSeats.length === 0) {
+                    alert('Por favor, selecciona al menos un asiento.');
+                    return;
+                }
+                
+                const seatsNumbers = Array.from(selectedSeats).map(seat => seat.textContent);
+                alert(`¡Reserva exitosa! Asientos seleccionados: ${seatsNumbers.join(', ')}`);
+            });
+            
+            // Botones de reserva
+            document.querySelector('.btn-reservar').addEventListener('click', function() {
+                document.getElementById('reservas').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            document.querySelector('.btn-comprar').addEventListener('click', function() {
+                document.getElementById('reservas').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
 </body>
 </html>
